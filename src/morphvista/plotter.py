@@ -1,6 +1,10 @@
+from typing import Optional
+
 import numpy as np
 import pandas as pd
 import pyvista as pv
+
+from morphsync import MorphSync
 
 
 def edges_to_lines(edges: np.ndarray) -> np.ndarray:
@@ -32,7 +36,31 @@ def get_hue_info(layer, hue, clim):
 
 
 class MorphPlotter(pv.Plotter):
-    def add_mesh_layer(self, morph, layer_name="mesh", hue=None, clim=None, **kwargs):
+    def add_mesh_layer(
+        self,
+        morph: MorphSync,
+        layer_name: str = "mesh",
+        hue: Optional[str] = None,
+        clim: Optional[tuple] = None,
+        **kwargs,
+    ) -> pv.Actor:
+        """Add a mesh layer from a MorphSync object to the plotter.
+
+        Parameters
+        ----------
+        morph :
+            A MorphSync object containing the mesh layer.
+        layer_name :
+            The name of the mesh layer to add.
+        hue :
+            The name of the node attributes to use for coloring the mesh.
+        clim :
+            Color limits for the scalar values. If None, defaults to the min and max of
+            the scalar values. If 'robust', uses the 2nd and 98th percentiles. If
+            'symmetric', uses symmetric limits around zero.
+        **kwargs :
+            Additional keyword arguments to pass to `pyvista.Plotter.add_mesh`.
+        """
         if (
             morph.has_layer(layer_name)
             and morph.get_layer(layer_name).is_spatially_valid
@@ -40,16 +68,39 @@ class MorphPlotter(pv.Plotter):
             mesh_layer = morph.get_layer(layer_name)
             mesh = pv.make_tri_mesh(mesh_layer.vertices, mesh_layer.faces)
             scalars, clim = get_hue_info(mesh_layer, hue, clim=clim)
-            super().add_mesh(
+            return super().add_mesh(
                 mesh,
-                name=layer_name,
                 scalars=scalars,
                 clim=clim,
                 scalar_bar_args={"title": hue} if isinstance(hue, str) else None,
                 **kwargs,
             )
 
-    def add_graph_layer(self, morph, layer_name="graph", hue=None, clim=None, **kwargs):
+    def add_graph_layer(
+        self,
+        morph: MorphSync,
+        layer_name: str = "graph",
+        hue: Optional[str] = None,
+        clim: Optional[tuple] = None,
+        **kwargs,
+    ) -> pv.Actor:
+        """Add a graph layer from a MorphSync object to the plotter.
+
+        Parameters
+        ----------
+        morph :
+            A MorphSync object containing the graph layer.
+        layer_name :
+            The name of the graph layer to add.
+        hue :
+            The name of the node attributes to use for coloring the graph.
+        clim :
+            Color limits for the scalar values. If None, defaults to the min and max of
+            the scalar values. If 'robust', uses the 2nd and 98th percentiles. If
+            'symmetric', uses symmetric limits around zero.
+        **kwargs :
+            Additional keyword arguments to pass to `pyvista.Plotter.add_mesh`.
+        """
         if (
             morph.has_layer(layer_name)
             and morph.get_layer(layer_name).is_spatially_valid
@@ -58,9 +109,8 @@ class MorphPlotter(pv.Plotter):
             lines = edges_to_lines(graph_layer.facets_positional)
             line_poly = pv.PolyData(graph_layer.vertices, lines=lines)
             scalars, clim = get_hue_info(graph_layer, hue, clim)
-            super().add_mesh(
+            return super().add_mesh(
                 line_poly,
-                # name=layer_name,
                 scalars=scalars,
                 clim=clim,
                 scalar_bar_args={"title": hue} if isinstance(hue, str) else None,
@@ -68,8 +118,30 @@ class MorphPlotter(pv.Plotter):
             )
 
     def add_point_layer(
-        self, morph, layer_name="points", hue=None, clim=None, **kwargs
-    ):
+        self,
+        morph: MorphSync,
+        layer_name: str = "points",
+        hue: Optional[str] = None,
+        clim: Optional[tuple] = None,
+        **kwargs,
+    ) -> pv.Actor:
+        """Add a point layer from a MorphSync object to the plotter.
+
+        Parameters
+        ----------
+        morph :
+            A MorphSync object containing the point layer.
+        layer_name :
+            The name of the point layer to add.
+        hue :
+            The name of the node attributes to use for coloring the points.
+        clim :
+            Color limits for the scalar values. If None, defaults to the min and max of
+            the scalar values. If 'robust', uses the 2nd and 98th percentiles. If
+            'symmetric', uses symmetric limits around zero.
+        **kwargs :
+            Additional keyword arguments to pass to `pyvista.Plotter.add_points`.
+        """
         if (
             morph.has_layer(layer_name)
             and morph.get_layer(layer_name).is_spatially_valid
@@ -77,9 +149,8 @@ class MorphPlotter(pv.Plotter):
             points_layer = morph.get_layer(layer_name)
             scalars, clim = get_hue_info(points_layer, hue, clim)
 
-            super().add_points(
+            return super().add_points(
                 points_layer.vertices,
-                name=layer_name,
                 scalars=scalars,
                 clim=clim,
                 scalar_bar_args={"title": hue} if isinstance(hue, str) else None,
