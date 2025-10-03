@@ -4,9 +4,10 @@ morphvista is a Python library for plotting [morphsync](https://github.com/bdped
 
 ## Key Features
 
+- Simple API on top of morphsync and PyVista, simply makes it easier to add data to a PyVista scene
 - Visualize multiple morphology layers (meshes, skeletons, points) in a single 3D scene
 - Color and size points and graph nodes by feature values
-- Simple API on top of morphsync and PyVista, simply makes it easier to add data to a PyVista scene.
+
 
 ## Quick Start
 
