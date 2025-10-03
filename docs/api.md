@@ -1,3 +1,3 @@
 # API Reference
 
-::morphvista.MorphPlotter
+::: morphvista.MorphPlotter

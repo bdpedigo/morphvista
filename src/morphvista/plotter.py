@@ -59,7 +59,11 @@ class MorphPlotter(pv.Plotter):
             the scalar values. If 'robust', uses the 2nd and 98th percentiles. If
             'symmetric', uses symmetric limits around zero.
         **kwargs :
-            Additional keyword arguments to pass to `pyvista.Plotter.add_mesh`.
+            Additional keyword arguments to pass to [pyvista.Plotter.add_mesh][].
+
+        See Also
+        --------
+        [pyvista.Plotter.add_mesh][]
         """
         if (
             morph.has_layer(layer_name)
@@ -99,7 +103,11 @@ class MorphPlotter(pv.Plotter):
             the scalar values. If 'robust', uses the 2nd and 98th percentiles. If
             'symmetric', uses symmetric limits around zero.
         **kwargs :
-            Additional keyword arguments to pass to `pyvista.Plotter.add_mesh`.
+            Additional keyword arguments to pass to [pyvista.Plotter.add_mesh][].
+
+        See Also
+        --------
+        [pyvista.Plotter.add_mesh][]
         """
         if (
             morph.has_layer(layer_name)
@@ -140,7 +148,11 @@ class MorphPlotter(pv.Plotter):
             the scalar values. If 'robust', uses the 2nd and 98th percentiles. If
             'symmetric', uses symmetric limits around zero.
         **kwargs :
-            Additional keyword arguments to pass to `pyvista.Plotter.add_points`.
+            Additional keyword arguments to pass to [pyvista.Plotter.add_points][].
+
+        See Also
+        --------
+        [pyvista.Plotter.add_points][]
         """
         if (
             morph.has_layer(layer_name)
